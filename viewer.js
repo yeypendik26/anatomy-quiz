@@ -104,6 +104,10 @@ const Viewer = (() => {
           viewerApi.addEventListener("viewerready", async () => {
             if (gen !== generation) return;
             api = viewerApi;
+            // Lepas batas rotasi kamera (pitch/zoom/pan) bawaan model supaya bisa dilihat dari segala arah.
+            call("setEnableCameraConstraints", false, {}).catch((err) =>
+              console.warn("[viewer] setEnableCameraConstraints gagal:", err)
+            );
             try {
               const [nodeMap, matList] = await Promise.all([call("getNodeMap"), call("getMaterialList")]);
               if (gen !== generation) return;
